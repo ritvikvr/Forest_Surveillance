@@ -1,13 +1,9 @@
-"""Geometry & Physics-Based Height Gain Sweep (ITU-R P.833-10).
+"""Geometry & Height Gain Sweep using a simplified straight-line canopy model.
 
-Equations & Validity Limits:
-- ITU-R P.833-10, Section 2.1 (Terrestrial paths - Exponential decay model, Eq. 1):
-    L_veg(d_v) = A_m * (1 - exp(-d_v * gamma / A_m))
-  Parameters used: A_m = 25.0 dB, gamma = 0.45 dB/m (868 MHz woodland starting range).
-- ITU-R P.833-10, Section 2.2 (Slant paths, Eq. 3):
-    Applies to Earth-space / elevated-terminal slant paths at elevation angles theta >= 5 deg
-    and frequencies 1-60 GHz. Note: 868 MHz and low grazing angles (< 1 deg over 0.5-10 km)
-    are outside the stated Eq. (3) frequency and elevation-angle limits.
+Model description:
+- Uses a simplified straight-line geometry: only the fraction of the path below a
+  flat canopy top (h_canopy) receives the saturating exponential vegetation loss
+  L_veg(d_v) = A_m * (1 - exp(-d_v * gamma / A_m)) with A_m = 25.0 dB, gamma = 0.45 dB/m.
 """
 
 import csv

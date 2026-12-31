@@ -1,4 +1,4 @@
-"""Physics-based height gain G (ITU-R P.833 + P.526) sweep on seeds 200-299."""
+"""Simplified straight-line height gain G sweep on seeds 200-299."""
 
 import math
 from pathlib import Path
