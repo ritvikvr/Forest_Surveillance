@@ -1,0 +1,64 @@
+# Global simulation parameters for Hybrid Ground-Aerial Forest Surveillance
+world:
+  grid_size: 256
+  cell_size_m: 2.0
+  elevation_scale_m: 30.0
+  elevation_sigma: 12.0
+  canopy_base: 0.6
+  canopy_scale: 0.25
+  canopy_sigma: 6.0
+  river_width_min: 3
+  river_width_max: 8
+  landing_max_slope_deg: 10.0
+  landing_max_canopy: 0.5
+  landing_min_trunk_dist_cells: 2
+  sensor_range_m: 20.0
+  gnss_open_canopy_thresh: 0.3
+
+robot:
+  mass_kg: 1.5
+  gravity: 9.81
+  drivetrain_eff: 0.75
+  v_ground_max_mps: 1.0
+  v_air_mps: 5.0
+  p_flat_w: 32.0
+  p_base_w: 19.0        # 9 W standby + 10 W compute/sensors
+  kappa_nominal: 7.0    # P_air = kappa * P_flat
+  kappa_sweep: [3.0, 5.0, 7.0, 10.0, 15.0]
+  t_up_s: 10.0
+  t_down_s: 10.0
+  battery_capacity_j: 360000.0  # 100 Wh
+
+planner:
+  plan_interval_s: 5.0
+  max_hop_dist_m: 60.0
+  hysteresis_delta: 0.1
+  lockout_s: 30.0
+  e_recover_j: 2500.0
+  p_fail_scale: 0.25    # p_fail = p_fail_scale * canopy(x_land, y_land)
+
+telemetry:
+  p_tx_dbm: 14.0        # EU868 max ERP
+  pl_d0_db: 40.0
+  d0_m: 1.0
+  path_loss_exp: 2.34   # Anchored to oil-palm field study
+  canopy_loss_db_per_cell: 6.5
+  shadow_std_db: 3.0
+  sf_sensitivity_dbm:
+    7: -123.0
+    8: -126.0
+    9: -129.0
+    10: -132.0
+    11: -134.5
+    12: -137.0
+  default_sf: 9
+  max_retries: 3
+  packet_bytes: 24
+
+evaluation:
+  n_seeds: 50
+  river_densities: ["low", "medium", "high"]
+  canopy_densities: ["low", "high"]
+  methods: ["ground_only", "aerial_only", "heuristic_hybrid", "proposed", "oracle"]
+  episode_max_s: 1800.0
+  bootstrap_resamples: 10000
