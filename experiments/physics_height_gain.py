@@ -11,7 +11,7 @@ from experiments.sensitivity import link_shadow, paired_ci
 
 
 def itu_p833_veg_loss(d_v_m: float, am_db: float = 25.0, gamma_db_m: float = 0.45) -> float:
-    """ITU-R P.833-10 Sec 2.2 saturating vegetation attenuation."""
+    """Saturating exponential vegetation attenuation (A_m = 25 dB, gamma = 0.45 dB/m)."""
     if d_v_m <= 0.0:
         return 0.0
     return am_db * (1.0 - math.exp(-d_v_m * gamma_db_m / am_db))
@@ -20,8 +20,8 @@ def itu_p833_veg_loss(d_v_m: float, am_db: float = 25.0, gamma_db_m: float = 0.4
 def compute_physics_gain_db(h_robot: float, h_base: float, h_canopy: float, d_m: float) -> float:
     """
     Effective height gain G = L_veg(ground, h=2m) - L_veg(air, h=h_robot).
-    Uses ITU-R P.833 slant-path vegetation depth: if both endpoints are below canopy,
-    d_v = d_m; if robot is above canopy, d_v = d_m * max(0, (h_canopy - h_base) / max(1e-3, h_robot - h_base)).
+    Uses a simplified straight-line flat-canopy model: if robot <= h_canopy,
+    d_v = d_m; if robot > h_canopy, only the fraction below h_canopy gets loss.
     """
     l_gnd = itu_p833_veg_loss(d_m)
     if h_robot <= h_canopy:
