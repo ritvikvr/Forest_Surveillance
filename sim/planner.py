@@ -186,9 +186,7 @@ def decide_action(
             e_return = compute_return_energy(lz, world, energy, blocked, sf) if use_dynamic_reserve else 0.20 * robot.max_energy_j
             has_reserve = (robot.energy_j - e_air - energy.e_recover_j) >= e_return
             eff_delta = delta if use_margin else 0.0
-            high_margin = robot.energy_j > 0.65 * robot.max_energy_j
-            steep_path = (path is not None) and any(world.slope[py, px] > 15.0 for px, py in path[:10])
-            cheaper = (path is None) or ((e_air + e_risk) < (1.0 - eff_delta) * e_ground) or high_margin or steep_path
+            cheaper = (path is None) or ((e_air + e_risk) < (1.0 - eff_delta) * e_ground)
             should_fly = has_reserve and cheaper
 
         if should_fly:

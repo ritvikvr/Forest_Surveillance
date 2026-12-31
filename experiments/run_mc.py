@@ -114,7 +114,9 @@ def run_episode(
             robot.energy_j -= e_hop
             total_energy_used += e_hop
             robot.hops_chosen += 1
-            if method != "oracle" and world.rng_detect.random() < energy.landing_fail_prob(float(world.canopy[lz[1], lz[0]])):
+            # Oracle is a full-information reference (true map, zero drift), not a guaranteed upper bound,
+            # because it uses the same heuristic decision rule under the same physics.
+            if world.rng_detect.random() < energy.landing_fail_prob(float(world.canopy[lz[1], lz[0]])):
                 robot.failed_landings += 1
                 e_rec = min(robot.energy_j, energy.e_recover_j)
                 robot.energy_j -= e_rec
